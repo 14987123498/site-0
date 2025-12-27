@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Coiffure | Премиум Парикмахерская</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E8C1;
+            --gold-dark: #B8941F;
+            --dark: #0A0A0A;
+            --dark-light: #1A1A1A;
+            --gray: #8C8C8C;
+            --light: #F8F5F0;
+            --transition-slow: 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+            --transition-medium: 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+            --transition-fast: 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--light);
+            background-color: var(--dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        
+        /* Шапка */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 25px 0;
+            transition: all var(--transition-medium);
+        }
+        
+        header.scrolled {
+            background-color: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-weight: 600;
+            color: var(--gold);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo-text {
+            display: inline-block;
+            position: relative;
+        }
+        
+        .logo-text::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform var(--transition-medium);
+        }
+        
+        .logo:hover .logo-text::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+        
+        .logo-icon {
+            font-size: 24px;
+            margin-right: 10px;
+            color: var(--gold-light);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 40px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--light);
+            font-weight: 300;
+            font-size: 15px;
+            letter-spacing: 1px;
+            position: relative;
+            padding: 5px 0;
+            transition: color var(--transition-fast);
+        }
+        
+        nav ul li a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform var(--transition-medium);
+        }
+        
+        nav ul li a:hover {
+            color: var(--gold);
+        }
+        
+        nav ul li a:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+        
+        .header-divider {
+            width: 1px;
+            height: 20px;
+            background: var(--gold);
+            margin: 0 20px;
+            opacity: 0.5;
+        }
+        
+        /* Герой секция с параллаксом */
+        .hero {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120%;
+            background: linear-gradient(rgba(10, 10, 10, 0.7), rgba(10, 10, 10, 0.9)), url('https://images.unsplash.com/photo-1599351431202-1e0f0137899a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1486&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            z-index: -2;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(212, 175, 55, 0.1), transparent 30%);
+            z-index: -1;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-title {
+            font-size: 70px;
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            color: var(--gold-light);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1.2s var(--transition-slow) forwards;
+        }
+        
+        .hero-subtitle {
+            font-size: 20px;
+            font-weight: 300;
+            margin-bottom: 40px;
+            color: var(--light);
+            opacity: 0.9;
+            max-width: 600px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1.2s var(--transition-slow) 0.3s forwards;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            color: var(--gold);
+            padding: 18px 40px;
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 16px;
+            letter-spacing: 1.5px;
+            border: 1px solid var(--gold);
+            position: relative;
+            overflow: hidden;
+            transition: all var(--transition-medium);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1.2s var(--transition-slow) 0.6s forwards;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gold);
+            transition: left var(--transition-medium);
+            z-index: -1;
+        }
+        
+        .btn:hover {
+            color: var(--dark);
+            padding-right: 50px;
+        }
+        
+        .btn:hover::before {
+            left: 0;
+        }
+        
+        .btn i {
+            margin-left: 10px;
+            transition: transform var(--transition-medium);
+        }
+        
+        .btn:hover i {
+            transform: translateX(5px);
+        }
+        
+        .hero-scroll {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--gold);
+            font-size: 14px;
+            letter-spacing: 2px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            animation: fadeIn 1s var(--transition-slow) 1.5s forwards;
+        }
+        
+        .hero-scroll::after {
+            content: '';
+            display: block;
+            width: 1px;
+            height: 60px;
+            background: var(--gold);
+            margin-top: 15px;
+            animation: scrollLine 2s infinite;
+        }
+        
+        @keyframes scrollLine {
+            0% { height: 60px; opacity: 1; }
+            50% { height: 80px; opacity: 0.5; }
+            100% { height: 60px; opacity: 1; }
+        }
+        
+        /* Обо мне */
+        .section {
+            padding: 150px 0;
+            position: relative;
+        }
+        
+        .section-title {
+            font-size: 48px;
+            color: var(--gold);
+            margin-bottom: 80px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: var(--gold);
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        
+        .about-img {
+            position: relative;
+            overflow: hidden;
+            border-radius: 2px;
+        }
+        
+        .about-img::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 100%;
+            height: 100%;
+            border: 1px solid var(--gold);
+            z-index: -1;
+            opacity: 0.5;
+        }
+        
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform var(--transition-slow);
+        }
+        
+        .about-img:hover img {
+            transform: scale(1.05);
+        }
+        
+        .about-text h3 {
+            font-size: 36px;
+            margin-bottom: 30px;
+            color: var(--gold-light);
+            font-weight: 400;
+        }
+        
+        .about-text p {
+            margin-bottom: 25px;
+            font-size: 17px;
+            color: var(--gray);
+            font-weight: 300;
+            line-height: 1.8;
+        }
+        
+        .signature {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            color: var(--gold);
+            margin-top: 40px;
+            position: relative;
+            display: inline-block;
+            padding-left: 30px;
+        }
+        
+        .signature::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 20px;
+            height: 1px;
+            background: var(--gold);
+        }
+        
+        /* Услуги */
+        .services {
+            background: var(--dark-light);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .services::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23d4af37' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .service-card {
+            background: rgba(10, 10, 10, 0.7);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 50px 40px;
+            transition: all var(--transition-medium);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+        }
+        
+        .service-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(212, 175, 55, 0.05), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.8s ease;
+        }
+        
+        .service-card:hover::before {
+            transform: translateX(100%);
+        }
+        
+        .service-icon {
+            font-size: 40px;
+            color: var(--gold);
+            margin-bottom: 25px;
+            display: inline-block;
+            transition: transform var(--transition-medium);
+        }
+        
+        .service-card:hover .service-icon {
+            transform: scale(1.2);
+        }
+        
+        .service-info h3 {
+            font-size: 26px;
+            margin-bottom: 20px;
+            color: var(--light);
+            font-weight: 400;
+        }
+        
+        .service-info p {
+            color: var(--gray);
+            font-size: 16px;
+            margin-bottom: 25px;
+            font-weight: 300;
+        }
+        
+        .price {
+            font-size: 24px;
+            color: var(--gold);
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+        
+        /* Галерея */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .portfolio-item {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(10, 10, 10, 0.9), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            opacity: 0;
+            transition: opacity var(--transition-medium);
+        }
+        
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .portfolio-overlay h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: var(--gold-light);
+            transform: translateY(20px);
+            transition: transform var(--transition-medium);
+        }
+        
+        .portfolio-overlay p {
+            color: var(--gray);
+            font-size: 14px;
+            transform: translateY(20px);
+            transition: transform var(--transition-medium) 0.1s;
+        }
+        
+        .portfolio-item:hover .portfolio-overlay h3,
+        .portfolio-item:hover .portfolio-overlay p {
+            transform: translateY(0);
+        }
+        
+        /* Контакты */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+        
+        .contact-info h3 {
+            font-size: 36px;
+            margin-bottom: 30px;
+            color: var(--gold-light);
+            font-weight: 400;
+        }
+        
+        .contact-details {
+            margin-top: 40px;
+        }
+        
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 20px;
+            color: var(--gold);
+            transition: all var(--transition-medium);
+        }
+        
+        .contact-detail:hover .contact-icon {
+            background: var(--gold);
+            color: var(--dark);
+            transform: scale(1.1);
+        }
+        
+        .contact-text h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            color: var(--light);
+            font-weight: 400;
+        }
+        
+        .contact-text p {
+            color: var(--gray);
+            font-weight: 300;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+        }
+        
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            text-decoration: none;
+            transition: all var(--transition-medium);
+        }
+        
+        .social-icon:hover {
+            background: var(--gold);
+            color: var(--dark);
+            transform: translateY(-5px);
+        }
+        
+        .map-container {
+            height: 500px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .map-placeholder {
+            height: 100%;
+            background: linear-gradient(rgba(10, 10, 10, 0.8), rgba(10, 10, 10, 0.9)), url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .map-placeholder i {
+            font-size: 60px;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        
+        /* Футер */
+        footer {
+            background: var(--dark-light);
+            padding: 60px 0 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            color: var(--gold);
+            margin-bottom: 30px;
+            text-decoration: none;
+        }
+        
+        .footer-text {
+            color: var(--gray);
+            font-size: 14px;
+            text-align: center;
+            max-width: 600px;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+        
+        .copyright {
+            color: var(--gray);
+            font-size: 13px;
+            letter-spacing: 1px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 30px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        /* Мобильное меню */
+        .mobile-menu-btn {
+            display: none;
+            background: transparent;
+            border: none;
+            color: var(--gold);
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        /* Анимации для появления элементов при скролле */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all var(--transition-slow);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 0 30px;
+            }
+            
+            .hero-title {
+                font-size: 60px;
+            }
+            
+            .services-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .about-content, .contact-content {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+            
+            .hero-title {
+                font-size: 50px;
+            }
+            
+            nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 300px;
+                height: 100vh;
+                background: var(--dark);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: right var(--transition-medium);
+                z-index: 1000;
+                box-shadow: -5px 0 30px rgba(0, 0, 0, 0.3);
+            }
+            
+            nav.active {
+                right: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul li {
+                margin: 20px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .header-divider {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 40px;
+            }
+            
+            .hero-subtitle {
+                font-size: 18px;
+            }
+            
+            .section-title {
+                font-size: 36px;
+            }
+            
+            .btn {
+                padding: 15px 30px;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            .hero-title {
+                font-size: 32px;
+            }
+            
+            .section {
+                padding: 100px 0;
+            }
+            
+            .service-card {
+                padding: 40px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header id="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <i class="fas fa-crown logo-icon"></i>
+                    <span class="logo-text">Luxe Coiffure</span>
+                </a>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="#home">Главная</a></li>
+                        <li><a href="#about">Обо мне</a></li>
+                        <li><a href="#services">Услуги</a></li>
+                        <li><a href="#portfolio">Портфолио</a></li>
+                        <li><a href="#contact">Контакты</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Герой секция -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Искусство премиальной стрижки</h1>
+                <p class="hero-subtitle">Эксклюзивные услуги персонального парикмахера для тех, кто ценит безупречный стиль и индивидуальный подход. Премиум качество в каждой детали.</p>
+                <a href="#contact" class="btn">Записаться на консультацию <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+        
+        <div class="hero-scroll">
+            <span>SCROLL</span>
+        </div>
+    </section>
+
+    <!-- Обо мне -->
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title reveal">Обо мне</h2>
+            
+            <div class="about-content">
+                <div class="about-img reveal">
+                    <img src="admin.avif" alt="Парикмахер">
+                </div>
+                
+                <div class="about-text reveal">
+                    <h3>Александра Вольская</h3>
+                    <p>Более 12 лет я создаю уникальные образы для ценителей премиального сервиса. Начинала карьеру в лучших салонах Милана и Парижа, где оттачивала мастерство у мировых экспертов индустрии красоты.</p>
+                    <p>Сегодня я предлагаю эксклюзивные услуги персонального парикмахера для клиентов, которые ценят индивидуальный подход и безупречное качество. Каждая встреча — это тщательно продуманная консультация, где мы создаем не просто прическу, а законченный образ.</p>
+                    <p>Использую только профессиональную косметику премиум-класса и авторские техники стрижки, окрашивания и укладки. Работаю с натуральными пигментами и щадящими составами для сохранения здоровья волос.</p>
+                    <div class="signature">Александра Вольская</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Услуги -->
+    <section class="section services" id="services">
+        <div class="container">
+            <h2 class="section-title reveal">Эксклюзивные услуги</h2>
+            
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Концептуальная стрижка</h3>
+                        <p>Индивидуальная разработка формы стрижки с учетом типа волос, структуры лица и стиля жизни. Включает консультацию стилиста и персональные рекомендации по уходу.</p>
+                        <div class="price">от 7 500 ₽</div>
+                    </div>
+                </div>
+                
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Арт-окрашивание</h3>
+                        <p>Эксклюзивные техники окрашивания: воздушное мелирование, тонирование перламутром, сложное колорирование. Использование пигментов премиум-класса.</p>
+                        <div class="price">от 12 000 ₽</div>
+                    </div>
+                </div>
+                
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Терапия для волос</h3>
+                        <p>Глубокое восстановление и лечение волос с использованием элитных сывороток и масок. Индивидуальный подбор уходовой программы.</p>
+                        <div class="price">от 6 000 ₽</div>
+                    </div>
+                </div>
+                
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Вечерний образ</h3>
+                        <p>Создание сложных причесок для особых мероприятий. Включает предварительную консультацию, пробную укладку и финальную реализацию.</p>
+                        <div class="price">от 9 000 ₽</div>
+                    </div>
+                </div>
+                
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Мужской премиум уход</h3>
+                        <p>Эксклюзивные стрижки и укладки для мужчин, коррекция бороды и усов с использованием профессиональных инструментов и косметики.</p>
+                        <div class="price">от 5 500 ₽</div>
+                    </div>
+                </div>
+                
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>VIP-консьерж</h3>
+                        <p>Персональное обслуживание на дому, подбор полного ухода за волосами, регулярное сопровождение и консультации.</p>
+                        <div class="price">от 25 000 ₽</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Портфолио -->
+    <section class="section" id="portfolio">
+        <div class="container">
+            <h2 class="section-title reveal">Техники и работы</h2>
+            
+            <div class="portfolio-grid">
+                <div class="portfolio-item reveal">
+                    <img src="work_0.avif" alt="Работа 1">
+                    <div class="portfolio-overlay">
+                        <h3>Сложное колорирование</h3>
+                        <p>Техника воздушного мелирования с переходом тонов</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item reveal">
+                    <img src="work_2.avif" alt="Работа 2">
+                    <div class="portfolio-overlay">
+                        <h3>Мужская премиум стрижка</h3>
+                        <p>Классическая форма с современной текстурой</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item reveal">
+                    <img src="work_3.avif" alt="Работа 3">
+                    <div class="portfolio-overlay">
+                        <h3>Вечерняя укладка</h3>
+                        <p>Сложная прическа для торжественного мероприятия</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item reveal">
+                    <img src="work_1.avif" alt="Работа 4">
+                    <div class="portfolio-overlay">
+                        <h3>Концептуальная стрижка</h3>
+                        <p>Индивидуальная форма с учетом структуры волос</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section class="section" id="contact">
+        <div class="container">
+            <h2 class="section-title reveal">Контакты</h2>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3 class="reveal">Запись на консультацию</h3>
+                    <p class="reveal">Я принимаю ограниченное количество клиентов для обеспечения максимально индивидуального подхода. Запись осуществляется минимум за неделю.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-detail reveal">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Телефон</h4>
+                                <p>+7 (985) 123-45-67</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-detail reveal">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Email</h4>
+                                <p>alexandra@luxecoiffure.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-detail reveal">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Студия</h4>
+                                <p>Омск, ул. Тверская, д. 12 (по предварительной записи)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-detail reveal">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Часы работы</h4>
+                                <p>Пн-Сб: 10:00 - 20:00 (только по записи)</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-icons">
+                        <a href="#" class="social-icon reveal">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon reveal">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="#" class="social-icon reveal">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="map-container reveal">
+                    <div class="map-placeholder">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <h3>Премиум студия в центре Омска</h3>
+                        <p>Уютное приватное пространство с панорамными окнами и дизайнерским интерьером. Все для вашего комфорта и максимальной концентрации на создании идеального образа.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <a href="#" class="footer-logo">Luxe Coiffure</a>
+                <p class="footer-text">Эксклюзивные услуги персонального парикмахера. Премиум качество, индивидуальный подход и внимание к деталям.</p>
+                <div class="copyright">
+                    © 2025 Luxe Coiffure. Все права защищены.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Закрытие меню при клике на ссылку
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                mainNav.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Эффект скролла для шапки
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Анимация появления элементов при скролле
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const revealPoint = 150;
+            
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                
+                if (elementTop < windowHeight - revealPoint) {
+                    element.classList.add('active');
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+        
+        // Параллакс эффект для героя
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroBg = document.querySelector('.hero-bg');
+            
+            if (heroBg) {
+                heroBg.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+        
+        // Плавный скролл к якорям
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Инициализация анимаций при загрузке
+        document.addEventListener('DOMContentLoaded', () => {
+            // Устанавливаем начальное состояние шапки
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            }
+            
+            // Запускаем проверку видимых элементов
+            revealOnScroll();
+        });
+    </script>
+</body>
+</html>
